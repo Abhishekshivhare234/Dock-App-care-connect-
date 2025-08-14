@@ -18,7 +18,15 @@ connectCloudinary()
 
 // middlewares
 app.use(express.json())
-app.use(cors())
+
+app.use(cors({
+  origin: [
+    "https://dock-app-admin.vercel.app",
+    "https://dock-app-care-connect.vercel.app"
+  ],
+  methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
+  credentials: true
+}));
 
 // api endpoints
 app.use("/api/user", userRouter)
